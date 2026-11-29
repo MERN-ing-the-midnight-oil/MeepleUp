@@ -10,16 +10,70 @@
     "source": "functions"
   },
   "hosting": {
-    "public": "dist",
+    "public": "hosting",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/download.html",
+        "destination": "/app/",
+        "type": 302
+      },
+      {
+        "source": "/events",
+        "destination": "/app/events",
+        "type": 301
+      },
+      {
+        "source": "/auth",
+        "destination": "/app/auth",
+        "type": 301
+      },
+      {
+        "source": "/collection",
+        "destination": "/app/collection",
+        "type": 301
+      },
+      {
+        "source": "/profile",
+        "destination": "/app/profile",
+        "type": 301
+      },
+      {
+        "source": "/verify-email",
+        "destination": "/app/verify-email",
+        "type": 301
+      },
+      {
+        "source": "/email-verified.html",
+        "destination": "/app/email-verified.html",
+        "type": 301
+      },
+      {
+        "source": "/event/:eventId*",
+        "destination": "/app/event/:eventId",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/matcher",
+        "destination": "/matcher/index.html"
+      },
+      {
+        "source": "/matcher/**",
+        "destination": "/matcher/index.html"
+      },
+      {
+        "source": "/app",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/app/**",
+        "destination": "/app/index.html"
       }
     ],
     "headers": [
@@ -44,4 +98,3 @@
     ]
   }
 }
-

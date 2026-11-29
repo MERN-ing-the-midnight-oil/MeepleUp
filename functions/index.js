@@ -328,7 +328,8 @@ exports.callClaude = functions.https.onCall(async (data, context) => {
   }
 
   const payload = {
-    model: model || "claude-3-haiku-20240307",
+    // Haiku 3 (claude-3-haiku-20240307) retired Apr 20, 2026
+    model: model || "claude-haiku-4-5-20251001",
     max_tokens: max_tokens ?? 4096,
     temperature: temperature ?? 0,
     system: system || "Always produce output in strict JSON. Do not use Markdown code blocks. Return only the raw JSON object.",
@@ -953,7 +954,7 @@ exports.sendMentionEmail = functions.https.onRequest(async (req, res) => {
     // const emailBody = `
     //   <h2>${senderName} mentioned you in ${groupName || 'MeepleUp'}</h2>
     //   <p>${postContent}</p>
-    //   <p><a href="https://meepleup.com/event/${groupId}?post=${postId}">View post</a></p>
+    //   <p><a href="https://meepleup.com/app/event/${groupId}?post=${postId}">View post</a></p>
     // `;
     // await transporter.sendMail({to, subject, html: emailBody});
 
@@ -1408,4 +1409,87 @@ Signup ID: ${signupId}
       }
     });
 
+/**
+ * Proxy BoardGameGeek XML API calls for the trade site.
+ * Keeps the bearer token on the server. Local `npm run dev` in trade/
+ * calls BGG directly with the gitignored .env token instead.
+ */
+exports.bggLookup = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError("unauthenticated", "Sign in required.");
+  }
 
+  const token = process.env.BGG_API_TOKEN ||
+    process.env.BGGbearerToken ||
+    process.env.EXPO_PUBLIC_BGG_API_TOKEN ||
+    process.env.EXPO_PUBLIC_BGGbearerToken ||
+    "";
+  if (!token) {
+    throw new functions.https.HttpsError(
+        "failed-precondition",
+        "BoardGameGeek API token is not configured.",
+    );
+  }
+
+  const type = data && data.type;
+  let url = "";
+  if (type === "collection") {
+    const username = String((data && data.username) || "").trim();
+    if (!username || username.length > 80) {
+      throw new functions.https.HttpsError("invalid-argument", "Enter a BoardGameGeek username.");
+    }
+    const own = data && data.own === false ? "0" : "1";
+    const stats = data && data.stats === false ? "0" : "1";
+    const subtype = String((data && data.subtype) || "boardgame").replace(/[^\w-]/g, "") || "boardgame";
+    url = "https://boardgamegeek.com/xmlapi2/collection?username=" +
+      encodeURIComponent(username) +
+      "&own=" + own +
+      "&stats=" + stats +
+      "&subtype=" + encodeURIComponent(subtype);
+  } else if (type === "search") {
+    const query = String((data && data.query) || "").trim();
+    if (query.length < 2 || query.length > 80) {
+      throw new functions.https.HttpsError("invalid-argument", "Enter at least 2 characters.");
+    }
+    url = "https://boardgamegeek.com/xmlapi2/search?query=" +
+      encodeURIComponent(query) + "&type=boardgame";
+  } else if (type === "thing") {
+    // Allow comma-separated ids for batch lookups (digits and commas only).
+    const id = String((data && data.id) || "").replace(/[^\d,]/g, "").replace(/^,|,$/g, "");
+    if (!id || !/\d/.test(id)) {
+      throw new functions.https.HttpsError("invalid-argument", "Missing game id.");
+    }
+    const withStats = data && data.stats === false ? "" : "&stats=1";
+    url = "https://boardgamegeek.com/xmlapi2/thing?id=" + id + withStats;
+  } else {
+    throw new functions.https.HttpsError("invalid-argument", "Unknown lookup.");
+  }
+
+  let delay = 1500;
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const response = await fetch(url, {
+      headers: {
+        Authorization: "Bearer " + token,
+        "User-Agent": "MeepleUpTrade/0.1",
+      },
+    });
+    if (response.status === 202) {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      delay = Math.min(delay * 2, 8000);
+      continue;
+    }
+    const xml = await response.text();
+    if (!response.ok) {
+      throw new functions.https.HttpsError(
+          "unavailable",
+          "BoardGameGeek returned " + response.status + ".",
+      );
+    }
+    return {xml};
+  }
+
+  throw new functions.https.HttpsError(
+      "deadline-exceeded",
+      "BoardGameGeek is still preparing that collection. Try again in a minute.",
+  );
+});

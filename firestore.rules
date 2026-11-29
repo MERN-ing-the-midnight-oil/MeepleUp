@@ -5,6 +5,11 @@ service cloud.firestore {
     function isAuthenticated() {
       return request.auth != null;
     }
+
+    function isNamedAccount() {
+      return isAuthenticated()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
     
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
@@ -238,6 +243,69 @@ service cloud.firestore {
       allow read: if isAuthenticated();
       allow write: if isOwner(userId);
     }
+
+    function tradeData(tradeId) {
+      return get(/databases/$(database)/documents/mathTrades/$(tradeId)).data;
+    }
+
+    function isTradeOrganizer(tradeId) {
+      return isAuthenticated() && request.auth.uid == tradeData(tradeId).organizerId;
+    }
+
+    match /mathTrades/{tradeId} {
+      allow get: if isAuthenticated();
+      allow list: if isAuthenticated() && (
+        resource.data.organizerId == request.auth.uid ||
+        request.auth.uid in resource.data.participantIds
+      );
+      allow create: if isAuthenticated()
+        && request.resource.data.organizerId == request.auth.uid
+        && request.resource.data.status == "open"
+        && request.auth.uid in request.resource.data.participantIds;
+      allow update: if isAuthenticated()
+        && request.resource.data.organizerId == resource.data.organizerId
+        && (
+          request.auth.uid == resource.data.organizerId
+          || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["participantIds", "updatedAt"])
+            && request.auth.uid in request.resource.data.participantIds
+            && !(request.auth.uid in resource.data.participantIds)
+            && request.resource.data.participantIds.size() == resource.data.participantIds.size() + 1
+          )
+        );
+      allow delete: if false;
+
+      match /participants/{userId} {
+        allow read: if isAuthenticated();
+        allow create: if isOwner(userId);
+        allow update: if isOwner(userId) || isTradeOrganizer(tradeId);
+        allow delete: if false;
+      }
+
+      match /items/{itemId} {
+        allow read: if isAuthenticated();
+        allow create: if isAuthenticated()
+          && request.resource.data.ownerId == request.auth.uid
+          && request.auth.uid in tradeData(tradeId).participantIds
+          && tradeData(tradeId).status == "open";
+        allow update: if isAuthenticated()
+          && resource.data.ownerId == request.auth.uid
+          && request.resource.data.ownerId == resource.data.ownerId
+          && request.resource.data.code == resource.data.code
+          && tradeData(tradeId).status == "open";
+        allow delete: if isAuthenticated()
+          && resource.data.ownerId == request.auth.uid
+          && tradeData(tradeId).status == "open";
+      }
+
+      match /wantLists/{userId} {
+        allow read: if isOwner(userId)
+          || isTradeOrganizer(tradeId)
+          || (tradeData(tradeId).status == "results" && request.auth.uid in tradeData(tradeId).participantIds);
+        allow create, update: if isOwner(userId) && tradeData(tradeId).status == "wants";
+        allow delete: if false;
+      }
+    }
     
     // Beta signups - allow anyone to create (public signup form)
     // Only admins (via Firebase Admin SDK) can read/update/delete
@@ -257,6 +325,51 @@ service cloud.firestore {
     match /maintenanceNotify/{docId} {
       allow create: if true;
       allow read, update, delete: if false;  // Admin only via Firebase Admin SDK
+    }
+
+    // Taste-quiz covers and blurbs, copied from the games collection.
+    match /matcherCatalog/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // Meeple Matcher impromptu tables — table ID in the QR is the access secret
+    match /matcherTables/{tableId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.auth.uid in request.resource.data.memberIds;
+      allow update: if isAuthenticated() && (
+        // Join: add yourself to memberIds
+        request.auth.uid in request.resource.data.memberIds
+        || request.auth.uid in resource.data.memberIds
+      );
+      allow delete: if false;
+
+      match /games/{gameId} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated()
+          && request.auth.uid in get(/databases/$(database)/documents/matcherTables/$(tableId)).data.memberIds;
+        allow delete: if false;
+      }
+    }
+
+    // Cafe shelf. The venue id in the flyer QR is the access secret.
+    // Guests can read it; only the cafe's named account can change it.
+    match /matcherVenues/{venueId} {
+      allow read: if isAuthenticated();
+      allow create: if isNamedAccount()
+        && request.resource.data.ownerId == request.auth.uid;
+      allow update: if isNamedAccount()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if false;
+
+      match /games/{gameId} {
+        allow read: if isAuthenticated();
+        allow create, update, delete: if isNamedAccount()
+          && get(/databases/$(database)/documents/matcherVenues/$(venueId)).data.ownerId == request.auth.uid;
+      }
     }
   }
 }

@@ -10,6 +10,11 @@
 
 # production
 /build
+/trade/node_modules
+/trade/dist
+/matcher/node_modules
+/matcher/dist
+/matcher/.env
 
 # misc
 .DS_Store
@@ -43,6 +48,7 @@ android/app/google-services.json
 
 # Build artifacts
 /dist
+/hosting
 /docs/app
 
 # Fastlane sensitive files

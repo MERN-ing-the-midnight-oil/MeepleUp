@@ -1,6 +1,6 @@
 {
   "name": "MeepleUp",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "A platform for managing board game events and collections.",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -10,9 +10,15 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
+    "trade": "npm --prefix trade run dev",
+    "matcher": "npm --prefix matcher run dev",
+    "matcher:build": "npm --prefix matcher run build",
     "postinstall": "patch-package",
     "copy:email-verified": "node scripts/copy-email-verified.js",
-    "build:web": "expo export && npm run copy:email-verified",
+    "build:web": "expo export --platform web --output-dir dist && npm run copy:email-verified",
+    "build:hosting": "node scripts/build-hosting.js",
+    "deploy:hosting": "npm run build:hosting && firebase deploy --only hosting",
+
     "build:ios:local": "eas build --platform ios --profile preview --local",
     "build:ios:preview": "eas build --platform ios --profile preview --local",
     "build:ios:production": "eas build --platform ios --profile production --local",
@@ -99,6 +105,10 @@
     "testMatch": [
       "**/__tests__/**/*.test.[jt]s?(x)",
       "**/?(*.)+(spec|test).[jt]s?(x)"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/trade/"
     ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
