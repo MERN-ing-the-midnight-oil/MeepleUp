@@ -111,7 +111,7 @@ body {
 }
 
 .bgg-logo {
-  height: 60px;
+  height: 120px;
   object-fit: contain;
 }
 
@@ -1080,7 +1080,7 @@ body {
   }
 
   .bgg-logo {
-    height: 50px;
+    height: 100px;
   }
 
   .bgg-label {
@@ -1184,5 +1184,340 @@ body {
   @page {
     size: letter;
     margin: 1in;
+  }
+}
+
+/* Parent chooser: two posters on one sheet of card stock */
+body.chooser {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: #2b2b2b;
+  background-color: #d4b896;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.035) 2px,
+      rgba(0, 0, 0, 0.035) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 100px,
+      rgba(139, 115, 85, 0.18) 100px,
+      rgba(139, 115, 85, 0.18) 102px
+    ),
+    linear-gradient(
+      180deg,
+      #e4d0b0 0%,
+      #d4b896 42%,
+      #c4a784 100%
+    );
+  background-size: 4px 100%, 100% 102px, 100% 100%;
+  background-attachment: fixed;
+}
+
+.chooser-line {
+  margin: 0;
+  padding: 0.95rem 1.25rem 0.15rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b5340;
+}
+
+.doors {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+  padding: 0.85rem;
+  gap: 0.85rem;
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.4rem, 3vw, 3.5rem);
+  text-decoration: none;
+  color: #2b2b2b;
+  min-height: 18rem;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(255, 248, 236, 0.45) inset,
+    0 16px 32px rgba(74, 48, 24, 0.16);
+}
+
+.door-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.door-main:focus-visible {
+  outline: 3px solid #2b2b2b;
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.door--up {
+  background-color: rgba(255, 248, 236, 0.42);
+}
+
+.door--up:hover {
+  background-color: rgba(255, 248, 236, 0.62);
+}
+
+.door--matcher {
+  background-color: rgba(92, 64, 38, 0.1);
+}
+
+.door--matcher:hover {
+  background-color: rgba(92, 64, 38, 0.16);
+}
+
+.door-pin {
+  width: 124px;
+  height: auto;
+  margin-bottom: 0.15rem;
+  filter: drop-shadow(0 12px 16px rgba(90, 24, 12, 0.28));
+}
+
+.door-bgg {
+  display: inline-block;
+  margin-top: 0.15rem;
+  line-height: 0;
+}
+
+.door-bgg img {
+  height: 72px;
+  width: auto;
+}
+
+.door-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5340;
+}
+
+.door h2 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.door--up h2 {
+  color: #c0392b;
+}
+
+.door-copy {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.door-cta {
+  align-self: flex-start;
+  margin-top: 0.45rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #c0392b;
+  box-shadow: 0 8px 16px rgba(120, 32, 18, 0.22);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.door--matcher h2,
+.matcher-pitch h1 {
+  color: #001c9f;
+}
+
+.door--matcher .door-cta,
+.matcher-pitch .door-cta {
+  background: #001c9f;
+  box-shadow: 0 8px 16px rgba(0, 28, 159, 0.28);
+}
+
+.door:hover .door-cta,
+.matcher-pitch .door-cta:hover {
+  transform: translateY(-2px);
+}
+
+.chooser-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.35rem 1rem 0.9rem;
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.chooser-legal a {
+  color: #5c4632;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chooser-legal a:hover {
+  color: #2b2b2b;
+}
+
+.product-crumb {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.product-crumb a,
+.product-switch a {
+  text-decoration: none;
+}
+
+.product-crumb a {
+  color: #6c757d;
+}
+
+.product-crumb a:hover {
+  color: #d45d5d;
+}
+
+.product-switch {
+  margin: 0.85rem 0 0;
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.product-switch a {
+  color: #d45d5d;
+  font-weight: 600;
+}
+
+body.matcher-pitch {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #2b2b2b;
+  background-color: #d4b896;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    linear-gradient(180deg, #e4d0b0 0%, #d4b896 45%, #c4a784 100%);
+}
+
+.pitch {
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.pitch h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.pitch-by {
+  margin: -0.35rem 0 0.4rem;
+  font-weight: 600;
+  color: #6f6f6f;
+}
+
+.pitch-steps {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: 34rem;
+}
+
+.matcher-pitch .door-cta {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.matcher-pitch .product-switch a {
+  color: #001c9f;
+}
+
+.pitch-pin {
+  width: 108px;
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgba(0, 24, 90, 0.28));
+}
+
+.pitch-bgg img {
+  height: 84px;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 800px) {
+  .doors {
+    grid-template-columns: 1fr;
+    flex: none;
+  }
+
+  .door {
+    min-height: 0;
+    padding: 1.5rem 1.25rem 1.7rem;
+    justify-content: flex-start;
+  }
+
+  .door-pin {
+    width: 96px;
+  }
+
+  .door-bgg {
+    margin-top: 0.1rem;
+  }
+
+  .door-bgg img {
+    height: 64px;
+  }
+
+  .doors {
+    padding: 0.65rem;
+    gap: 0.65rem;
+  }
+
+  .door h2 {
+    font-size: 2.5rem;
+  }
+
+  .door-copy {
+    font-size: 1.05rem;
   }
 }

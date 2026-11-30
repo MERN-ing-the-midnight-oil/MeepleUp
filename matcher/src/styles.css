@@ -4,7 +4,7 @@
   --bg: #d4b896;
   --ink: #2b2b2b;
   --muted: #6f6f6f;
-  --accent: #c0392b;
+  --accent: #001c9f;
   --accent-ink: #ffffff;
   --accent-2: #3a5f3a;
   --yellow: #f1c40f;
@@ -974,6 +974,14 @@ a { color: var(--accent); }
   margin-top: 1rem;
 }
 
+.hero__mark {
+  width: 96px;
+  height: auto;
+  display: block;
+  margin: 0 0 0.45rem;
+  filter: drop-shadow(0 10px 14px rgba(0, 24, 90, 0.28));
+}
+
 .hero__brand {
   margin: 0;
   font-family: var(--font-display);
@@ -1002,7 +1010,7 @@ a { color: var(--accent); }
 
 .hero__powered img {
   display: block;
-  height: 44px;
+  height: 88px;
   width: auto;
 }
 

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeepleUp — event management for tabletop gamers. Plan apart, play together.">
+  <title>MeepleUp</title>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="main-container">
+    <div class="content-wrapper">
+      <aside class="logo-section" id="logoSection">
+        <figure class="app-icon-container" id="appIconContainer">
+          <img src="/images/app-icon.png" alt="MeepleUp" class="app-icon" id="appIcon" onerror="this.style.display='none'">
+        </figure>
+        <figure class="bgg-badge" id="bggBadge">
+          <a href="https://boardgamegeek.com/" target="_blank" rel="noreferrer">
+            <img src="/images/bgg-logo-color.png" alt="Powered by BoardGameGeek" class="bgg-logo" id="bggLogo">
+          </a>
+        </figure>
+        <div class="sidebar-actions">
+          <a href="/how-it-works.html" class="contact-button sidebar-how-it-works">How It Works</a>
+          <a href="/print-flyer.html" class="print-sidebar-link">Print a Flyer</a>
+        </div>
+      </aside>
+
+      <section class="content-section">
+        <header>
+          <p class="product-crumb"><a href="/">Both products</a></p>
+          <h1 class="brand-name">MeepleUp</h1>
+          <p class="tagline">Plan Apart, Play Together.</p>
+        </header>
+
+        <p class="description">
+          MeepleUp is event management built specifically for tabletop gamers. Whether you're already hosting regular game nights or thinking about starting one, MeepleUp makes it effortless.
+        </p>
+
+        <section class="features-section">
+          <h2 class="features-heading">Everything you need in one app:</h2>
+          <ul class="features-list">
+            <li class="feature-item">Calendar and RSVP management</li>
+            <li class="feature-item">AI-powered board game cataloging (just snap a photo of your physical collection!)</li>
+            <li class="feature-item">Browse your group's collections to plan the perfect game night</li>
+            <li class="feature-item">Built-in discussion boards (no separate chat app required)</li>
+          </ul>
+        </section>
+
+        <p class="value-prop">
+          All the features of premium event platforms, tailored for tabletop gaming—at a fraction of the cost.
+        </p>
+
+        <section class="badges-container">
+          <span class="coming-soon-label">USE IN YOUR BROWSER:</span>
+          <a href="/app/" class="contact-button" style="margin-top: 8px;">Open MeepleUp</a>
+          <p class="product-switch">At a table right now? <a href="/matcher-info/">Meeple Matcher</a></p>
+        </section>
+
+        <div class="contact-and-legal">
+          <span class="contact-wrap">
+            <a href="mailto:contact@meepleup.com" class="contact-button">contact@meepleup.com</a>
+            <button type="button" class="copy-email-btn" onclick="var btn=this; navigator.clipboard.writeText('contact@meepleup.com'); btn.textContent='Copied!'; setTimeout(function(){ btn.textContent='Copy email'; }, 2000);" aria-label="Copy email address">Copy email</button>
+          </span>
+          <nav class="legal-links-inline">
+            <a href="/privacy-policy.html">Privacy Policy</a>
+            <span class="legal-links-separator">•</span>
+            <a href="/terms-of-service.html">Terms of Service</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="/auth-redirect.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

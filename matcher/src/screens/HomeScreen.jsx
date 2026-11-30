@@ -30,6 +30,7 @@ export function HomeScreen() {
   return (
     <div className="screen screen--home">
       <header className="hero">
+        <img className="hero__mark" src={`${import.meta.env.BASE_URL}matcher-icon.png`} alt="" />
         <p className="hero__eyebrow">Open gaming · conventions · game night</p>
         <h1 className="hero__brand">
           Meeple Matcher <span className="hero__by">by MeepleUp</span>
@@ -44,7 +45,7 @@ export function HomeScreen() {
         </a>
         <ol className="hero__tag hero__steps">
           <li>Photograph your games (we’ll identify them).</li>
-          <li>We get to know all players with a two-minute survey.</li>
+          <li>We get to know all players with a five-minute survey.</li>
           <li>We tell you which games would likely be loved by all.</li>
         </ol>
         {canReturn ? (
